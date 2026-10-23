@@ -73,7 +73,7 @@ if ! [ -f ~/.mpd/mpd.conf ]; then
     curl -fsSL https://raw.githubusercontent.com/sam0402/Homebrew/refs/heads/main/mpd.conf -o ~/.mpd/mpd.conf
 fi
 
-if [[ "$choice" == "5" ]] && ! grep -q "pcmnet" ~/.mpd/mpd.conf; then
+if [ ${version%-*} = "mpd-pcmnet" ] && ! grep -q "pcmnet" ~/.mpd/mpd.conf; then
     echo "⚙️ Insert pcmnet.conf..."
     sed -i '' '/OS X output/i\
 audio_output {\
@@ -86,6 +86,10 @@ audio_output {\
 }\
 #\
 ' ~/.mpd/mpd.conf
+fi
+
+if [ ${version%-*} = "mpd-pcmnet" ]; then
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/sam0402/Homebrew/refs/heads/main/pcmrecv/install_pcmrecv.sh)"
 fi
 
 echo "🧩 Installing LaunchAgent for auto-start..."
